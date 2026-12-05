@@ -1,0 +1,1741 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#edf5ff">
+<meta name="description" content="Al-Qur'an Digital - Baca, pahami dan dengarkan Al-Qur'an.">
+<title>Al-Qur'an Digital — RansVelt</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="config.js"></script>
+
+<style>
+:root{
+  --primary:#2878e8;
+  --primary-dark:#1558bb;
+  --bg:#f3f7fd;
+  --text:#18304f;
+  --muted:#8192aa;
+  --border:rgba(125,158,198,.17);
+  --shadow:0 14px 40px rgba(45,91,150,.09);
+  --radius:23px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',sans-serif;
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  background:
+    radial-gradient(ellipse at 8% 2%,rgba(177,213,255,.62),transparent 34%),
+    radial-gradient(ellipse at 95% 22%,rgba(207,226,255,.65),transparent 33%),
+    radial-gradient(ellipse at 50% 90%,rgba(220,237,255,.48),transparent 35%),
+    #f4f8ff;
+  background-attachment:fixed;
+}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
+button:focus-visible,input:focus-visible{
+  outline:3px solid #8dbdff;
+  outline-offset:3px;
+}
+::selection{background:#b9d9ff;color:#164c91}
+
+/* Background */
+.ambient{
+  position:fixed;inset:0;overflow:hidden;
+  pointer-events:none;z-index:-1;
+}
+.orb{
+  position:absolute;width:320px;height:320px;
+  border-radius:50%;filter:blur(75px);opacity:.36;
+  animation:orbFloat 17s ease-in-out infinite alternate;
+}
+.orb.one{background:#8fc2ff;top:8%;left:-170px}
+.orb.two{background:#b9d8ff;right:-180px;top:35%;animation-delay:-5s}
+.orb.three{background:#d1e6ff;bottom:-190px;left:35%;animation-delay:-9s}
+
+/* Header */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(247,250,255,.68);
+  border-bottom:1px solid rgba(255,255,255,.8);
+  backdrop-filter:blur(26px) saturate(160%);
+  -webkit-backdrop-filter:blur(26px) saturate(160%);
+  box-shadow:0 5px 25px rgba(54,102,160,.035);
+}
+.nav{
+  max-width:1200px;margin:auto;padding:13px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:15px;
+}
+.brand{
+  display:flex;align-items:center;gap:11px;
+  font-family:'Outfit',sans-serif;font-size:19px;
+  font-weight:800;letter-spacing:-.5px;
+}
+.brand-logo{
+  width:42px;height:42px;border-radius:15px;
+  display:grid;place-items:center;color:white;
+  background:linear-gradient(145deg,#72b5ff,#1766d4);
+  box-shadow:0 7px 20px #4289e84a,inset 0 1px 1px #ffffff80;
+  position:relative;overflow:hidden;
+}
+.brand-logo:after{
+  content:"";position:absolute;width:60%;height:150%;
+  background:linear-gradient(90deg,transparent,#ffffff55,transparent);
+  transform:rotate(35deg) translateX(-150%);
+  animation:logoShine 5s ease-in-out infinite;
+}
+.brand-logo svg{width:23px;height:23px;position:relative;z-index:1}
+.nav-right{display:flex;align-items:center;gap:9px}
+.icon-btn{
+  width:43px;height:43px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.95);border-radius:15px;
+  background:rgba(255,255,255,.66);color:var(--text);
+  box-shadow:0 4px 14px rgba(40,85,140,.045),inset 0 1px 0 #fff;
+  transition:.3s;
+}
+.icon-btn:hover{
+  transform:translateY(-3px);background:#fff;
+  box-shadow:0 10px 25px #347bd21c;
+}
+.icon-btn:active{transform:scale(.93)}
+.icon-btn svg{width:19px;height:19px}
+
+/* Main */
+.container{width:min(1100px,calc(100% - 32px));margin:30px auto 100px}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;isolation:isolate;
+  padding:39px;border-radius:31px;color:white;
+  background:linear-gradient(118deg,#145bbe,#3789eb 58%,#78b5ff);
+  box-shadow:0 22px 55px rgba(40,120,232,.2),inset 0 1px 1px #ffffff50;
+  animation:heroEnter .8s cubic-bezier(.2,.8,.2,1) both;
+}
+.hero:before{
+  content:"";position:absolute;z-index:-1;
+  width:340px;height:340px;right:-90px;top:-190px;
+  border:1px solid #ffffff38;border-radius:50%;
+  box-shadow:0 0 0 30px #ffffff09,0 0 0 65px #ffffff08;
+  animation:ringFloat 12s ease-in-out infinite alternate;
+}
+.hero:after{
+  content:"";position:absolute;z-index:-1;
+  width:210px;height:210px;right:100px;bottom:-160px;
+  border:1px solid #ffffff40;border-radius:50%;
+  box-shadow:0 0 0 24px #ffffff0b,0 0 0 50px #ffffff08;
+}
+.hero-glow{
+  position:absolute;width:250px;height:250px;right:13%;top:5%;
+  background:#b8dcff;opacity:.18;filter:blur(75px);
+  border-radius:50%;animation:glowPulse 6s ease-in-out infinite alternate;
+}
+.hero-content{position:relative;z-index:1;max-width:650px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 13px;border:1px solid #ffffff50;
+  border-radius:30px;background:#ffffff1c;
+  backdrop-filter:blur(10px);font-size:10px;
+  font-weight:800;letter-spacing:1.3px;
+}
+.hero-tag:before{
+  content:"";width:6px;height:6px;border-radius:50%;
+  background:#b9e0ff;box-shadow:0 0 12px #fff;
+}
+.hero h1{
+  font-family:'Outfit',sans-serif;
+  font-size:clamp(30px,5vw,47px);
+  line-height:1.13;letter-spacing:-1.3px;margin:19px 0 11px;
+}
+.hero p{color:#e5f1ff;line-height:1.8;font-size:14px;max-width:560px}
+.hero-stats{display:flex;gap:27px;margin-top:27px}
+.stat strong{display:block;font-family:'Outfit',sans-serif;font-size:23px;letter-spacing:-.5px}
+.stat span{font-size:11px;color:#d9eaff}
+
+/* Sections */
+.section-title{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin:32px 0 15px;
+}
+.section-title h2{font-family:'Outfit',sans-serif;font-size:21px;letter-spacing:-.4px}
+.section-title small{color:var(--muted);font-size:11px}
+.panel{
+  background:rgba(255,255,255,.67);
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:var(--shadow),inset 0 1px 0 #fff;
+  backdrop-filter:blur(22px) saturate(145%);
+  -webkit-backdrop-filter:blur(22px) saturate(145%);
+  border-radius:var(--radius);
+}
+.toolbar{padding:15px;display:flex;gap:10px;flex-wrap:wrap}
+.toolbar:focus-within{
+  border-color:#c4ddff;
+  box-shadow:0 12px 35px #347bd214,0 0 0 4px #d8eaff55;
+}
+.search{position:relative;flex:1;min-width:180px}
+.search svg{
+  position:absolute;width:18px;height:18px;left:14px;top:50%;
+  transform:translateY(-50%);color:var(--muted);pointer-events:none;
+}
+.search input{
+  width:100%;height:47px;padding:0 15px 0 43px;
+  border:1px solid var(--border);border-radius:14px;
+  outline:none;background:rgba(246,250,255,.88);
+  color:var(--text);transition:.25s;
+}
+.search input:focus{
+  background:#fff;border-color:#85b7f6;
+  box-shadow:0 0 0 4px #dcecff80;
+}
+.search input::placeholder{color:#a0aec0}
+.select{
+  min-width:145px;padding:0 13px;border:1px solid var(--border);
+  border-radius:14px;background:rgba(246,250,255,.9);
+  color:var(--text);outline:none;transition:.25s;
+}
+.select:focus{border-color:#85b7f6}
+
+/* Surah cards */
+.surah-list{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;margin-top:16px;
+}
+.surah-card{
+  position:relative;overflow:hidden;padding:16px;
+  display:flex;align-items:center;gap:13px;text-align:left;
+  background:rgba(255,255,255,.69);
+  border:1px solid rgba(255,255,255,.96);border-radius:19px;
+  box-shadow:0 5px 20px #406da00b,inset 0 1px 0 #fff;
+  transition:.32s cubic-bezier(.2,.8,.2,1);
+  color:var(--text);min-width:0;
+  animation:cardEnter .55s cubic-bezier(.2,.8,.2,1) both;
+}
+.surah-card:before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 20%,#ffffff80 48%,transparent 75%);
+  transform:translateX(-130%);transition:transform .7s ease;pointer-events:none;
+}
+.surah-card:hover{
+  transform:translateY(-5px) scale(1.008);
+  border-color:#b4d5ff;background:rgba(255,255,255,.91);
+  box-shadow:0 16px 32px #347bd21b,0 0 0 1px #c6e0ff55;
+}
+.surah-card:hover:before{transform:translateX(130%)}
+.surah-card:active{transform:scale(.985)}
+.surah-number{
+  width:41px;height:41px;flex-shrink:0;
+  display:grid;place-items:center;border-radius:13px;
+  background:linear-gradient(145deg,#f0f7ff,#e1efff);
+  color:#2676df;font-size:13px;font-weight:800;
+  box-shadow:inset 0 1px 1px #fff;transition:.3s;
+}
+.surah-card:hover .surah-number{
+  transform:rotate(-7deg) scale(1.07);
+  background:linear-gradient(145deg,#dcecff,#c8e1ff);
+}
+.surah-info{min-width:0;flex:1}
+.surah-info strong{display:block;font-size:14px;margin-bottom:5px}
+.surah-info small{color:var(--muted);font-size:11px}
+.surah-ar{font-family:'Amiri',serif;font-size:23px;color:#246dc8;white-space:nowrap}
+
+/* Reader */
+.reader{display:none;animation:readerEnter .5s cubic-bezier(.2,.8,.2,1) both}
+.reader-top{
+  padding:17px 0;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;
+}
+.back-btn{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(232,243,255,.9);color:#216dcc;
+  border:1px solid #fff;border-radius:13px;padding:11px 15px;
+  font-weight:700;font-size:13px;transition:.25s;
+}
+.back-btn:hover{transform:translateX(-3px);background:#dcecff}
+.back-btn:active{transform:scale(.96)}
+.back-btn svg{width:17px;height:17px}
+.reader-heading{
+  position:relative;overflow:hidden;margin-top:8px;padding:32px 20px;
+  text-align:center;
+  background:linear-gradient(135deg,rgba(224,239,255,.9),rgba(255,255,255,.78));
+  border:1px solid #fff;border-radius:24px;
+  box-shadow:var(--shadow),inset 0 1px 0 #fff;
+}
+.reader-heading:before{
+  content:"";position:absolute;width:180px;height:180px;
+  top:-120px;right:-50px;border:1px solid #8bbcff40;
+  border-radius:50%;box-shadow:0 0 0 20px #8bbcff0b,0 0 0 42px #8bbcff08;
+}
+.reader-heading h2{position:relative;font-family:'Outfit',sans-serif;font-size:26px}
+.reader-heading .arabic-name{
+  position:relative;font-family:'Amiri',serif;font-size:37px;
+  color:#216dcc;margin:8px 0;
+}
+.reader-heading p{position:relative;color:var(--muted);font-size:12px}
+.bismillah{
+  font-family:'Amiri',serif;font-size:33px;text-align:center;
+  color:#216dcc;padding:28px 5px;direction:rtl;
+  animation:fadeUp .6s ease both;
+}
+.ayah-list{display:grid;gap:14px}
+.ayah{
+  position:relative;overflow:hidden;padding:23px;border-radius:21px;
+  background:rgba(255,255,255,.72);border:1px solid #fff;
+  box-shadow:var(--shadow),inset 0 1px 0 #fff;
+  animation:cardEnter .5s cubic-bezier(.2,.8,.2,1) both;transition:.3s;
+}
+.ayah:hover{transform:translateY(-2px);box-shadow:0 17px 38px rgba(45,91,150,.11)}
+.ayah-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.ayah-number{
+  width:35px;height:35px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#edf6ff,#deedff);
+  color:#2878e8;border-radius:12px;font-size:12px;font-weight:800;
+}
+.ayah-actions{display:flex;gap:7px}
+.mini-btn{
+  width:36px;height:36px;display:grid;place-items:center;
+  background:#f0f6ff;color:#377dcc;border:1px solid #fff;
+  border-radius:12px;transition:.25s;
+}
+.mini-btn:hover{
+  background:#dcecff;transform:translateY(-2px) scale(1.04);
+  box-shadow:0 6px 14px #347bd21a;
+}
+.mini-btn:active{transform:scale(.9)}
+.mini-btn svg{width:17px;height:17px}
+.arabic{
+  font-family:'Amiri',serif;font-size:clamp(29px,5vw,39px);
+  line-height:2;text-align:right;direction:rtl;color:#173b68;margin:5px 0 19px;
+}
+.latin{color:#3678c2;font-size:14px;line-height:1.95;margin-bottom:11px}
+.translation{font-size:14px;line-height:1.9;color:#526783;overflow-wrap:anywhere}
+.translation-label,.latin-label{
+  display:block;color:#8b9db3;font-size:10px;font-weight:800;
+  text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;
+}
+
+/* Liquid Glass Audio Player */
+.audio-panel{
+  position:fixed;z-index:40;bottom:20px;left:50%;
+  transform:translateX(-50%);width:min(540px,calc(100% - 28px));
+  padding:14px;display:none;
+  grid-template-columns:49px minmax(0,1fr);gap:12px;
+  align-items:center;overflow:visible;
+  border:1px solid rgba(255,255,255,.88);border-radius:27px;
+  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(225,239,255,.62));
+  box-shadow:0 20px 65px rgba(35,88,150,.2),0 4px 15px rgba(60,110,180,.08),
+    inset 0 1px 1px rgba(255,255,255,.98),inset 0 -1px 1px rgba(130,170,220,.12);
+  backdrop-filter:blur(38px) saturate(190%);
+  -webkit-backdrop-filter:blur(38px) saturate(190%);
+}
+.audio-panel:before{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(120deg,rgba(255,255,255,.6),transparent 45%,rgba(91,157,245,.08));
+}
+.audio-panel:after{
+  content:"";position:absolute;width:180px;height:180px;
+  right:-75px;top:-110px;background:rgba(91,157,245,.13);
+  filter:blur(40px);border-radius:50%;pointer-events:none;
+}
+.audio-panel.show{
+  display:grid;animation:glassAppear .45s cubic-bezier(.2,.8,.2,1) both;
+}
+.play-btn{
+  position:relative;z-index:2;width:49px;height:49px;
+  border-radius:18px;display:grid;place-items:center;color:white;
+  background:linear-gradient(145deg,#69adff,#1769d5);
+  border:1px solid rgba(255,255,255,.65);
+  box-shadow:0 7px 18px rgba(38,112,218,.28),inset 0 1px 2px rgba(255,255,255,.5);
+  transition:.25s;
+}
+.play-btn:hover{transform:scale(1.06);box-shadow:0 10px 25px rgba(38,112,218,.35)}
+.play-btn:active{transform:scale(.92)}
+.play-btn svg{width:20px;height:20px}
+.audio-info{position:relative;z-index:2;min-width:0}
+.audio-info strong{
+  display:block;font-size:13px;font-weight:800;color:#183b67;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.audio-info small{display:block;margin-top:3px;color:#8298b4;font-size:10px}
+.audio-progress{display:flex;align-items:center;gap:9px;margin-top:9px}
+.audio-progress span{
+  font-size:9px;color:#7890ad;font-variant-numeric:tabular-nums;min-width:28px;
+}
+.audio-progress input{
+  flex:1;width:100%;height:4px;appearance:none;-webkit-appearance:none;
+  border-radius:20px;background:rgba(90,137,195,.2);outline:none;cursor:pointer;
+}
+.audio-progress input::-webkit-slider-thumb{
+  appearance:none;-webkit-appearance:none;width:13px;height:13px;
+  border-radius:50%;background:#2878e8;border:2px solid white;
+  box-shadow:0 2px 7px rgba(40,120,232,.35);
+}
+.audio-progress input::-moz-range-thumb{
+  width:10px;height:10px;border-radius:50%;background:#2878e8;
+  border:2px solid white;box-shadow:0 2px 7px rgba(40,120,232,.35);
+}
+
+/* Qari */
+.audio-options{position:relative;z-index:5;grid-column:1/-1;width:100%}
+.qari-dropdown{position:relative;width:100%}
+.qari-trigger{
+  position:relative;width:100%;min-height:58px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 13px;border-radius:19px;
+  border:1px solid rgba(255,255,255,.92);
+  background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(232,243,255,.55));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.98),
+    inset 0 -1px 1px rgba(120,165,220,.1),0 5px 18px rgba(70,120,190,.09);
+  backdrop-filter:blur(28px) saturate(190%);
+  -webkit-backdrop-filter:blur(28px) saturate(190%);
+  color:#344760;text-align:left;transition:.25s;
+}
+.qari-trigger:hover{background:rgba(255,255,255,.92);box-shadow:0 8px 22px rgba(70,120,190,.13),inset 0 1px 1px white}
+.qari-trigger:active{transform:scale(.985)}
+.qari-info{display:flex;align-items:center;gap:11px;min-width:0}
+.qari-icon{
+  width:39px;height:39px;flex-shrink:0;display:grid;place-items:center;
+  border-radius:14px;color:#4388e9;
+  background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(225,239,255,.75));
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 4px 12px rgba(70,120,190,.1),inset 0 1px 1px white;
+}
+.qari-icon svg{width:21px;height:21px}
+.qari-text{min-width:0}
+.qari-text small{
+  display:block;font-size:9px;font-weight:800;letter-spacing:1.2px;
+  color:#8a9bb2;margin-bottom:3px;
+}
+.qari-text strong{
+  display:block;font-size:12px;font-weight:800;color:#344760;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.qari-arrow{
+  width:29px;height:29px;flex-shrink:0;display:grid;place-items:center;
+  border-radius:10px;color:#6e88a8;background:rgba(255,255,255,.65);
+  border:1px solid rgba(255,255,255,.8);transition:.25s;
+}
+.qari-arrow svg{width:15px;height:15px}
+.qari-dropdown.open .qari-arrow{transform:rotate(180deg);background:#fff}
+.qari-menu{
+  position:absolute;left:0;right:0;bottom:calc(100% + 11px);z-index:100;
+  padding:8px;border-radius:23px;border:1px solid rgba(255,255,255,.92);
+  background:linear-gradient(145deg,rgba(255,255,255,.91),rgba(226,240,255,.84));
+  box-shadow:0 18px 50px rgba(32,76,132,.2),0 4px 14px rgba(50,100,170,.08),inset 0 1px 1px white;
+  backdrop-filter:blur(40px) saturate(200%);
+  -webkit-backdrop-filter:blur(40px) saturate(200%);
+  max-height:260px;overflow-y:auto;opacity:0;visibility:hidden;
+  pointer-events:none;transform:translateY(10px) scale(.97);
+  transform-origin:bottom center;transition:opacity .22s,transform .22s,visibility .22s;
+}
+.qari-dropdown.open .qari-menu{
+  opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1);
+}
+.qari-menu::-webkit-scrollbar{width:4px}
+.qari-menu::-webkit-scrollbar-thumb{background:rgba(90,140,200,.25);border-radius:10px}
+.qari-menu-heading{padding:8px 11px 10px;color:#91a3ba;font-size:9px;font-weight:800;letter-spacing:1.3px}
+.qari-item{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:12px 11px;border:1px solid transparent;
+  border-radius:15px;background:transparent;color:#52657e;
+  font-family:inherit;font-size:12px;font-weight:700;text-align:left;transition:.2s;
+}
+.qari-item:hover{background:rgba(255,255,255,.65);color:#367de0}
+.qari-item.selected{
+  color:#2878e8;background:rgba(255,255,255,.88);
+  border-color:rgba(255,255,255,.95);
+  box-shadow:0 4px 13px rgba(65,115,180,.08),inset 0 1px 1px white;
+}
+.qari-item.selected:after{
+  content:"✓";width:22px;height:22px;display:grid;place-items:center;
+  border-radius:8px;background:#e4f0ff;color:#2878e8;font-size:12px;font-weight:900;
+}
+.qari-item:active{transform:scale(.98)}
+.qari-native{
+  position:absolute!important;width:1px!important;height:1px!important;
+  opacity:0!important;pointer-events:none!important;overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+}
+
+/* Loading */
+.loading,.error,.empty{
+  text-align:center;padding:35px 15px;color:var(--muted);
+  font-size:13px;grid-column:1/-1;
+}
+.loader{
+  width:30px;height:30px;border:3px solid #dbeaff;
+  border-top-color:#2878e8;border-radius:50%;
+  margin:0 auto 12px;animation:spin .8s linear infinite;
+}
+.skeleton{
+  height:75px;border-radius:18px;
+  background:linear-gradient(100deg,#edf3fb 20%,#fff 38%,#edf3fb 56%);
+  background-size:200% 100%;animation:shimmer 1.4s ease-in-out infinite;
+}
+.footer{text-align:center;color:#91a2b7;font-size:11px;line-height:1.9;padding:28px 10px 17px}
+.toast{
+  position:fixed;z-index:100;left:50%;top:85px;
+  transform:translate(-50%,-15px);
+  background:rgba(23,61,107,.94);color:white;padding:12px 19px;
+  border:1px solid #ffffff25;border-radius:14px;font-size:12px;
+  opacity:0;pointer-events:none;transition:.3s;
+  box-shadow:0 10px 30px #173d6b30;backdrop-filter:blur(15px);
+  max-width:calc(100% - 30px);text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.hidden{display:none!important}
+
+/* Animations */
+@keyframes heroEnter{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes readerEnter{from{opacity:0;transform:translateY(15px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes cardEnter{from{opacity:0;transform:translateY(13px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes glassAppear{from{opacity:0;transform:translate(-50%,22px) scale(.96);filter:blur(7px)}to{opacity:1;transform:translate(-50%,0) scale(1);filter:blur(0)}}
+@keyframes orbFloat{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(55px,-45px,0) scale(1.18)}}
+@keyframes ringFloat{from{transform:translate(0,0) rotate(0)}to{transform:translate(-20px,18px) rotate(12deg)}}
+@keyframes glowPulse{from{opacity:.1;transform:scale(.8)}to{opacity:.27;transform:scale(1.25)}}
+@keyframes logoShine{0%,65%{transform:rotate(35deg) translateX(-150%)}85%,100%{transform:rotate(35deg) translateX(250%)}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* Responsive */
+@media(max-width:650px){
+  .nav{padding:11px 16px}
+  .brand{font-size:17px}
+  .brand-logo{width:39px;height:39px}
+  .container{margin-top:18px}
+  .hero{padding:28px 22px;border-radius:25px}
+  .hero h1{letter-spacing:-.8px}
+  .hero-stats{gap:19px}
+  .stat strong{font-size:21px}
+  .surah-list{grid-template-columns:1fr;gap:11px}
+  .surah-card{padding:14px}
+  .reader-heading{padding:25px 12px}
+  .ayah{padding:18px}
+  .audio-panel{bottom:10px;width:calc(100% - 20px);padding:11px;gap:9px;border-radius:23px}
+  .play-btn{width:43px;height:43px;border-radius:15px}
+  .audio-info strong{font-size:12px}
+  .audio-info small{font-size:9px}
+  .qari-trigger{min-height:54px;padding:8px 10px}
+  .qari-icon{width:36px;height:36px}
+  .qari-text strong{font-size:11px}
+  .footer{padding-bottom:22px}
+}
+@media(max-width:390px){
+  .audio-panel{gap:8px;padding:10px}
+  .play-btn{width:40px;height:40px}
+  .audio-progress{gap:5px}
+  .audio-progress span{font-size:8px}
+  .qari-menu{max-height:230px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient" aria-hidden="true">
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+</div>
+
+<header class="topbar">
+  <nav class="nav">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M5 4.5c2.7-.8 5.1-.2 7 1.4 1.9-1.6 4.3-2.2 7-1.4v14c-2.7-.8-5.1-.2-7 1.4-1.9-1.6-4.3-2.2-7-1.4z"/>
+          <path d="M12 6v13.8"/>
+        </svg>
+      </div>
+      <span>Al-Qur'an Digital</span>
+    </div>
+
+    <div class="nav-right">
+      <button class="icon-btn" id="audioToggle" title="Audio ON/OFF" aria-label="Aktifkan atau nonaktifkan audio">
+        <svg id="audioToggleIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M11 5 6 9H3v6h3l5 4z"/>
+          <path d="M15 9a5 5 0 0 1 0 6"/>
+          <path d="M18 6a9 9 0 0 1 0 12"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main class="container">
+
+<section id="home">
+  <div class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <span class="hero-tag">AL-QUR'AN DIGITAL</span>
+      <h1>Lebih dekat dengan<br>Al-Qur'an setiap hari.</h1>
+      <p>Baca ayat suci, pahami maknanya, dan dengarkan lantunan murottal dalam satu tempat.</p>
+
+      <div class="hero-stats">
+        <div class="stat"><strong>114</strong><span>Surah</span></div>
+        <div class="stat"><strong>6.236</strong><span>Ayat</span></div>
+        <div class="stat"><strong>6</strong><span>Pilihan Qari</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <h2>Daftar Surah</h2>
+    <small id="surahCount">Memuat...</small>
+  </div>
+
+  <div class="panel toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m16 16 4 4"/>
+      </svg>
+      <input id="searchInput" type="search" placeholder="Cari nama surah..." autocomplete="off">
+    </div>
+
+    <select class="select" id="filterType">
+      <option value="all">Semua Surah</option>
+      <option value="Mekah">Makkiyah</option>
+      <option value="Madinah">Madaniyah</option>
+    </select>
+  </div>
+
+  <div class="surah-list" id="surahList">
+    <div class="loading"><div class="loader"></div>Memuat daftar surah...</div>
+  </div>
+</section>
+
+<section class="reader" id="reader">
+  <div class="reader-top">
+    <button class="back-btn" id="backBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="m15 18-6-6 6-6"/>
+      </svg>
+      Daftar Surah
+    </button>
+
+    <button class="icon-btn" id="topPlayBtn" title="Putar surah" aria-label="Putar surah">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="m8 5 12 7-12 7z"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="reader-heading">
+    <h2 id="readerName">Nama Surah</h2>
+    <div class="arabic-name" id="readerArabic"></div>
+    <p id="readerInfo"></p>
+  </div>
+
+  <div class="bismillah" id="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+
+  <div class="ayah-list" id="ayahList">
+    <div class="loading"><div class="loader"></div>Memuat ayat...</div>
+  </div>
+</section>
+
+<footer class="footer">
+  Al-Qur'an Digital<br>
+  © RansVelt Project - AI
+</footer>
+
+</main>
+
+<!-- Liquid Glass Audio Player -->
+<div class="audio-panel" id="audioPanel">
+
+  <button class="play-btn" id="playBtn" aria-label="Putar atau jeda">
+    <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M8 5v14l11-7z"/>
+    </svg>
+  </button>
+
+  <div class="audio-info">
+    <strong id="audioTitle">Pilih surah untuk diputar</strong>
+    <small id="audioSubtitle">Audio murottal</small>
+
+    <div class="audio-progress">
+      <span id="currentTime">0:00</span>
+      <input type="range" id="progress" min="0" max="100" value="0" aria-label="Posisi audio">
+      <span id="duration">0:00</span>
+    </div>
+  </div>
+
+  <div class="audio-options">
+    <div class="qari-dropdown" id="qariDropdown">
+      <button class="qari-trigger" type="button" id="qariTrigger" aria-haspopup="true" aria-expanded="false">
+        <span class="qari-info">
+          <span class="qari-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3v18M7 7v10M17 7v10M4 10v4M20 10v4"
+                stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="qari-text">
+            <small>PILIH QARI</small>
+            <strong id="qariSelected">Memuat pilihan qari...</strong>
+          </span>
+        </span>
+
+        <span class="qari-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </span>
+      </button>
+
+      <div class="qari-menu" id="qariMenu">
+        <div class="qari-menu-heading">PILIHAN QARI</div>
+      </div>
+    </div>
+
+    <select id="qariSelect" class="qari-native" aria-hidden="true" tabindex="-1"></select>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<audio id="audio" preload="auto"></audio>
+
+<script>
+"use strict";
+
+/* =========================
+   CONFIGURATION
+========================= */
+
+if(typeof CONFIG === "undefined"){
+  document.body.innerHTML = `
+    <div style="padding:30px;font-family:sans-serif;text-align:center">
+      <h2>Config tidak ditemukan</h2>
+      <p>Pastikan file config.js tersedia di folder yang sama.</p>
+    </div>`;
+  throw new Error("CONFIG tidak ditemukan.");
+}
+
+const $ = id => document.getElementById(id);
+const audio = $("audio");
+
+const qariDropdown = $("qariDropdown");
+const qariTrigger = $("qariTrigger");
+const qariMenu = $("qariMenu");
+const qariSelected = $("qariSelected");
+const qariSelect = $("qariSelect");
+
+const PLAYBACK_KEY = "rv_playback_state";
+
+let surahs = [];
+let currentSurah = null;
+let requestNumber = 0;
+let toastTimer = null;
+let audioRequest = 0;
+let lastPlaybackSave = 0;
+let restoringPlayback = false;
+
+let audioEnabled = localStorage.getItem("rv_audio_enabled") !== "false";
+let currentQari = localStorage.getItem("rv_qari") || CONFIG.DEFAULT_QARI;
+
+let bookmarked = [];
+
+try{
+  const stored = JSON.parse(localStorage.getItem("rv_bookmarks") || "[]");
+  bookmarked = Array.isArray(stored) ? stored : [];
+}catch{
+  bookmarked = [];
+}
+
+/* =========================
+   PLAYBACK STORAGE
+========================= */
+
+function savePlaybackState(force = false){
+  if(!currentSurah) return;
+
+  const now = Date.now();
+
+  if(!force && now - lastPlaybackSave < 1000) return;
+
+  lastPlaybackSave = now;
+
+  const state = {
+    surah: Number(currentSurah.nomor),
+    qari: currentQari,
+    currentTime: Number(audio.currentTime) || 0,
+    wasPlaying: !audio.paused && !audio.ended,
+    audioEnabled,
+    updatedAt: now
+  };
+
+  try{
+    localStorage.setItem(PLAYBACK_KEY, JSON.stringify(state));
+  }catch(error){
+    console.warn("Gagal menyimpan playback:", error);
+  }
+}
+
+function readPlaybackState(){
+  try{
+    const state = JSON.parse(localStorage.getItem(PLAYBACK_KEY) || "null");
+
+    if(!state || !Number.isFinite(Number(state.surah))) return null;
+
+    return state;
+  }catch{
+    return null;
+  }
+}
+
+/* =========================
+   QARI INITIALIZATION
+========================= */
+
+function setupQari(){
+  const qariList = CONFIG.QARI || {};
+
+  qariSelect.innerHTML = "";
+
+  Object.entries(qariList).forEach(([value,name])=>{
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = name;
+    qariSelect.appendChild(option);
+  });
+
+  if(!qariList[currentQari]){
+    currentQari = CONFIG.DEFAULT_QARI;
+  }
+
+  if(!qariList[currentQari]){
+    currentQari = Object.keys(qariList)[0];
+  }
+
+  qariSelect.value = currentQari;
+
+  renderQariMenu();
+  updateQariLabel();
+}
+
+function renderQariMenu(){
+  qariMenu.innerHTML = '<div class="qari-menu-heading">PILIHAN QARI</div>';
+
+  [...qariSelect.options].forEach(option=>{
+    const item = document.createElement("button");
+
+    item.type = "button";
+    item.className = "qari-item";
+    item.textContent = option.textContent;
+
+    if(option.value === currentQari){
+      item.classList.add("selected");
+    }
+
+    item.addEventListener("click",()=>{
+      if(option.value === currentQari){
+        closeQariMenu();
+        return;
+      }
+
+      currentQari = option.value;
+      qariSelect.value = currentQari;
+
+      saveSettings();
+      updateQariLabel();
+      renderQariMenu();
+      closeQariMenu();
+
+      if(currentSurah){
+        updateAudioSource(false);
+        toast("Qari diganti: " + CONFIG.QARI[currentQari]);
+      }else{
+        toast("Qari dipilih: " + CONFIG.QARI[currentQari]);
+      }
+    });
+
+    qariMenu.appendChild(item);
+  });
+}
+
+function updateQariLabel(){
+  const name = CONFIG.QARI[currentQari] || "Pilih Qari";
+  qariSelected.textContent = name;
+  qariSelect.value = currentQari;
+}
+
+function openQariMenu(){
+  qariDropdown.classList.add("open");
+  qariTrigger.setAttribute("aria-expanded","true");
+}
+
+function closeQariMenu(){
+  qariDropdown.classList.remove("open");
+  qariTrigger.setAttribute("aria-expanded","false");
+}
+
+qariTrigger.addEventListener("click",()=>{
+  if(qariDropdown.classList.contains("open")){
+    closeQariMenu();
+  }else{
+    openQariMenu();
+  }
+});
+
+document.addEventListener("click",event=>{
+  if(!qariDropdown.contains(event.target)){
+    closeQariMenu();
+  }
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key === "Escape"){
+    closeQariMenu();
+  }
+});
+
+/* =========================
+   GENERAL UTILITIES
+========================= */
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function toast(message){
+  $("toast").textContent = message;
+  $("toast").classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(()=>{
+    $("toast").classList.remove("show");
+  },2300);
+}
+
+function icon(name){
+  const icons = {
+    bookmark:'<path d="M6 4h12v17l-6-4-6 4z"/>',
+    bookmarked:'<path d="M6 4h12v17l-6-4-6 4z" fill="currentColor"/>'
+  };
+
+  return `
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      ${icons[name] || ""}
+    </svg>`;
+}
+
+function saveSettings(){
+  localStorage.setItem("rv_audio_enabled",String(audioEnabled));
+  localStorage.setItem("rv_qari",currentQari);
+}
+
+function formatTime(seconds){
+  if(!Number.isFinite(seconds)) return "0:00";
+
+  const min = Math.floor(seconds/60);
+  const sec = Math.floor(seconds%60).toString().padStart(2,"0");
+
+  return `${min}:${sec}`;
+}
+
+/* =========================
+   MEDIA SESSION
+========================= */
+
+function setupMediaSession(){
+  if(!("mediaSession" in navigator)) return;
+
+  const setHandler = (action,handler)=>{
+    try{
+      navigator.mediaSession.setActionHandler(action,handler);
+    }catch(error){
+      console.warn("Media action tidak didukung:",action);
+    }
+  };
+
+  setHandler("play",async ()=>{
+    if(!audioEnabled || !currentSurah) return;
+
+    try{
+      await audio.play();
+      updatePlayIcon();
+      savePlaybackState(true);
+    }catch(error){
+      console.warn(error);
+    }
+  });
+
+  setHandler("pause",()=>{
+    audio.pause();
+    updatePlayIcon();
+    savePlaybackState(true);
+  });
+
+  setHandler("seekbackward",details=>{
+    audio.currentTime = Math.max(
+      0,
+      audio.currentTime - (details.seekOffset || 10)
+    );
+  });
+
+  setHandler("seekforward",details=>{
+    audio.currentTime = Math.min(
+      audio.duration || Infinity,
+      audio.currentTime + (details.seekOffset || 10)
+    );
+  });
+
+  setHandler("seekto",details=>{
+    if(Number.isFinite(details.seekTime)){
+      audio.currentTime = details.seekTime;
+    }
+  });
+}
+
+function updateMediaSession(){
+  if(!("mediaSession" in navigator) || !currentSurah) return;
+
+  try{
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title:currentSurah.namaLatin || "Al-Qur'an Digital",
+      artist:CONFIG.QARI[currentQari] || "Murottal",
+      album:"Al-Qur'an Digital — RansVelt"
+    });
+  }catch(error){
+    console.warn("Media Session tidak tersedia:",error);
+  }
+}
+
+function updateMediaPosition(){
+  if(!("mediaSession" in navigator)) return;
+  if(!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+  if(!("setPositionState" in navigator.mediaSession)) return;
+
+  try{
+    navigator.mediaSession.setPositionState({
+      duration:audio.duration,
+      playbackRate:audio.playbackRate,
+      position:Math.min(audio.currentTime,audio.duration)
+    });
+  }catch(error){
+    console.warn(error);
+  }
+}
+
+/* =========================
+   AUDIO TOGGLE
+========================= */
+
+function updateAudioToggle(){
+  $("audioToggleIcon").innerHTML = audioEnabled
+    ? '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a5 5 0 0 1 0 6"/><path d="M18 6a9 9 0 0 1 0 12"/>'
+    : '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="m17 9 5 6m0-6-5 6"/>';
+
+  $("audioToggle").style.color = audioEnabled ? "#2878e8" : "#8a98a9";
+
+  $("audioToggle").setAttribute(
+    "aria-label",
+    audioEnabled ? "Nonaktifkan audio" : "Aktifkan audio"
+  );
+}
+
+function updatePlayIcon(){
+  $("playIcon").innerHTML = audio.paused
+    ? '<path d="M8 5v14l11-7z"/>'
+    : '<path d="M7 5h4v14H7zM14 5h4v14h-4z"/>';
+}
+
+function setAudioEnabled(enabled){
+  audioEnabled = enabled;
+
+  if(!enabled){
+    savePlaybackState(true);
+
+    audioRequest++;
+    audio.pause();
+
+    try{
+      audio.currentTime = 0;
+    }catch{}
+
+    $("progress").value = 0;
+    $("currentTime").textContent = "0:00";
+
+    updatePlayIcon();
+    toast("Audio dinonaktifkan");
+  }else{
+    toast("Audio diaktifkan");
+  }
+
+  updateAudioToggle();
+  saveSettings();
+  savePlaybackState(true);
+}
+
+/* =========================
+   API
+========================= */
+
+async function api(url){
+  const response = await fetch(CONFIG.API_BASE + url);
+
+  if(!response.ok){
+    throw new Error("Gagal mengambil data.");
+  }
+
+  const json = await response.json();
+
+  if(json.code && json.code !== 200){
+    throw new Error(json.message || "API error");
+  }
+
+  return json.data ?? json;
+}
+
+/* =========================
+   LOAD SURAH
+========================= */
+
+async function loadSurahs(){
+  $("surahList").innerHTML = `
+    <div class="skeleton"></div>
+    <div class="skeleton"></div>
+    <div class="skeleton"></div>
+    <div class="skeleton"></div>`;
+
+  try{
+    const result = await api("/surat");
+
+    if(!Array.isArray(result)){
+      throw new Error("Format data tidak sesuai.");
+    }
+
+    surahs = result;
+
+    renderSurahs();
+    $("surahCount").textContent = `${surahs.length} surah tersedia`;
+
+    let last = null;
+
+    try{
+      last = JSON.parse(localStorage.getItem("rv_last_read") || "null");
+    }catch{
+      last = null;
+    }
+
+    if(last){
+      const exists = surahs.find(s=>Number(s.nomor) === Number(last));
+
+      if(exists){
+        toast("Terakhir dibaca: " + exists.namaLatin);
+      }
+    }
+
+  }catch(error){
+    console.error(error);
+
+    $("surahList").innerHTML = `
+      <div class="error">
+        Gagal memuat daftar surah.<br>
+        Periksa koneksi internet lalu coba lagi.
+        <br><br>
+        <button class="back-btn" id="retryLoadBtn">Coba Lagi</button>
+      </div>`;
+
+    $("retryLoadBtn")?.addEventListener("click",()=>{
+      loadSurahs().then(restorePlayback);
+    });
+
+    $("surahCount").textContent = "Tidak tersedia";
+  }
+}
+
+/* =========================
+   RENDER SURAH
+========================= */
+
+function renderSurahs(){
+  const query = $("searchInput").value.toLowerCase().trim();
+  const filter = $("filterType").value;
+
+  const result = surahs.filter(s=>{
+    const name = (s.namaLatin || "").toLowerCase();
+    const arabic = s.nama || "";
+    const number = String(s.nomor);
+
+    const match =
+      name.includes(query) ||
+      arabic.includes(query) ||
+      number.includes(query);
+
+    const type = (s.tempatTurun || "").toLowerCase();
+
+    let typeMatch = filter === "all";
+
+    if(filter === "Mekah"){
+      typeMatch = /mekah|makkah/.test(type);
+    }
+
+    if(filter === "Madinah"){
+      typeMatch = /madinah|madina/.test(type);
+    }
+
+    return match && typeMatch;
+  });
+
+  $("surahCount").textContent = `${result.length} surah ditemukan`;
+
+  if(!result.length){
+    $("surahList").innerHTML =
+      '<div class="empty">Surah tidak ditemukan.</div>';
+    return;
+  }
+
+  $("surahList").innerHTML = result.map((s,i)=>`
+    <button
+      class="surah-card"
+      style="animation-delay:${Math.min(i,12)*25}ms"
+      onclick="openSurah(${Number(s.nomor)})">
+
+      <div class="surah-number">${Number(s.nomor)}</div>
+
+      <div class="surah-info">
+        <strong>${escapeHTML(s.namaLatin)}</strong>
+        <small>
+          ${escapeHTML(s.tempatTurun || "")}
+          · ${escapeHTML(s.jumlahAyat)} Ayat
+        </small>
+      </div>
+
+      <div class="surah-ar">${escapeHTML(s.nama)}</div>
+    </button>
+  `).join("");
+}
+
+/* =========================
+   OPEN SURAH
+========================= */
+
+async function openSurah(number){
+  const thisRequest = ++requestNumber;
+
+  audioRequest++;
+  audio.pause();
+
+  try{
+    audio.currentTime = 0;
+  }catch{}
+
+  audio.removeAttribute("src");
+  audio.load();
+
+  updatePlayIcon();
+
+  $("progress").value = 0;
+  $("currentTime").textContent = "0:00";
+  $("duration").textContent = "0:00";
+
+  currentSurah = null;
+
+  $("home").style.display = "none";
+  $("reader").style.display = "block";
+
+  $("ayahList").innerHTML =
+    '<div class="loading"><div class="loader"></div>Memuat ayat...</div>';
+
+  $("readerName").textContent = "Memuat...";
+  $("readerArabic").textContent = "";
+  $("readerInfo").textContent = "";
+
+  $("audioPanel").classList.add("show");
+
+  $("audioTitle").textContent = "Memuat surah...";
+  $("audioSubtitle").textContent = CONFIG.QARI[currentQari] || "Audio murottal";
+
+  closeQariMenu();
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  try{
+    const data = await api("/surat/" + number);
+
+    if(thisRequest !== requestNumber) return;
+
+    currentSurah = data;
+
+    $("readerName").textContent = data.namaLatin;
+    $("readerArabic").textContent = data.nama;
+
+    $("readerInfo").textContent =
+      `${data.tempatTurun || ""} · ${data.jumlahAyat} Ayat · Surah ke-${data.nomor}`;
+
+    $("bismillah").style.display =
+      Number(number) === 1 || Number(number) === 9 ? "none" : "block";
+
+    renderAyahs(data.ayat || []);
+
+    localStorage.setItem("rv_last_read",String(number));
+
+    $("audioTitle").textContent = data.namaLatin;
+    $("audioSubtitle").textContent = CONFIG.QARI[currentQari] || "Audio murottal";
+
+    updateAudioSource(false);
+
+  }catch(error){
+    if(thisRequest !== requestNumber) return;
+
+    console.error(error);
+
+    $("ayahList").innerHTML = `
+      <div class="error">
+        Gagal memuat surah.<br>
+        <button class="back-btn" onclick="openSurah(${Number(number)})">
+          Coba Lagi
+        </button>
+      </div>`;
+  }
+}
+
+/* =========================
+   RENDER AYAH
+========================= */
+
+function renderAyahs(ayahs){
+  if(!Array.isArray(ayahs) || !ayahs.length){
+    $("ayahList").innerHTML =
+      '<div class="empty">Ayat tidak tersedia.</div>';
+    return;
+  }
+
+  $("ayahList").innerHTML = ayahs.map((a,i)=>{
+    const key = `${currentSurah.nomor}:${a.nomorAyat}`;
+    const isSaved = bookmarked.includes(key);
+
+    return `
+      <article
+        class="ayah"
+        id="ayah-${Number(a.nomorAyat)}"
+        style="animation-delay:${Math.min(i,10)*20}ms">
+
+        <div class="ayah-top">
+          <div class="ayah-number">${Number(a.nomorAyat)}</div>
+
+          <div class="ayah-actions">
+            <button
+              class="mini-btn"
+              title="Bookmark"
+              aria-label="Bookmark ayat ${Number(a.nomorAyat)}"
+              onclick="toggleBookmark('${key}')">
+              ${icon(isSaved ? "bookmarked" : "bookmark")}
+            </button>
+          </div>
+        </div>
+
+        <div class="arabic">${escapeHTML(a.teksArab)}</div>
+
+        <span class="latin-label">Latin</span>
+        <div class="latin">${escapeHTML(a.teksLatin)}</div>
+
+        <span class="translation-label">Terjemahan Indonesia</span>
+        <div class="translation">${escapeHTML(a.teksIndonesia)}</div>
+      </article>
+    `;
+  }).join("");
+}
+
+/* =========================
+   BOOKMARK
+========================= */
+
+function toggleBookmark(key){
+  if(bookmarked.includes(key)){
+    bookmarked = bookmarked.filter(x=>x !== key);
+    toast("Bookmark dihapus");
+  }else{
+    bookmarked.push(key);
+    toast("Ayat disimpan");
+  }
+
+  localStorage.setItem("rv_bookmarks",JSON.stringify(bookmarked));
+
+  if(currentSurah){
+    renderAyahs(currentSurah.ayat || []);
+  }
+}
+
+/* =========================
+   AUDIO SOURCE
+========================= */
+
+function updateAudioSource(autoplay){
+  if(!currentSurah || !audioEnabled) return;
+
+  const url = currentSurah.audioFull?.[currentQari];
+
+  if(!url){
+    toast("Audio qari ini tidak tersedia");
+    return;
+  }
+
+  const thisAudioRequest = ++audioRequest;
+
+  audio.pause();
+  audio.src = url;
+  audio.preload = "auto";
+  audio.load();
+
+  $("audioTitle").textContent = currentSurah.namaLatin;
+  $("audioSubtitle").textContent = CONFIG.QARI[currentQari] || "Audio murottal";
+
+  $("progress").value = 0;
+  $("currentTime").textContent = "0:00";
+  $("duration").textContent = "0:00";
+
+  updatePlayIcon();
+  updateMediaSession();
+  savePlaybackState(true);
+
+  if(autoplay){
+    audio.play().then(()=>{
+      if(thisAudioRequest === audioRequest){
+        updatePlayIcon();
+        savePlaybackState(true);
+      }
+    }).catch(error=>{
+      if(thisAudioRequest !== audioRequest) return;
+
+      console.error(error);
+      toast("Tidak dapat memutar audio. Tekan Play untuk mencoba lagi.");
+      updatePlayIcon();
+    });
+  }
+}
+
+/* =========================
+   PLAY / PAUSE
+========================= */
+
+async function playSurah(){
+  if(!audioEnabled){
+    toast("Aktifkan audio terlebih dahulu");
+    return;
+  }
+
+  if(!currentSurah){
+    toast("Pilih surah terlebih dahulu");
+    return;
+  }
+
+  if(!audio.src){
+    updateAudioSource(true);
+    return;
+  }
+
+  if(audio.paused){
+    try{
+      await audio.play();
+    }catch(error){
+      console.error(error);
+      toast("Gagal memutar audio");
+    }
+  }else{
+    audio.pause();
+  }
+
+  updatePlayIcon();
+  savePlaybackState(true);
+}
+
+/* =========================
+   RESTORE PLAYBACK
+========================= */
+
+function waitForAudioMetadata(timeout = 15000){
+  if(audio.readyState >= 1 && Number.isFinite(audio.duration)){
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve,reject)=>{
+    let finished = false;
+
+    const cleanup = ()=>{
+      clearTimeout(timer);
+      audio.removeEventListener("loadedmetadata",onLoaded);
+      audio.removeEventListener("error",onError);
+    };
+
+    const done = (error)=>{
+      if(finished) return;
+      finished = true;
+      cleanup();
+
+      if(error) reject(error);
+      else resolve();
+    };
+
+    const onLoaded = ()=>done();
+    const onError = ()=>done(new Error("Audio gagal dimuat"));
+
+    const timer = setTimeout(()=>{
+      done(new Error("Waktu tunggu audio habis"));
+    },timeout);
+
+    audio.addEventListener("loadedmetadata",onLoaded,{once:true});
+    audio.addEventListener("error",onError,{once:true});
+
+    if(audio.readyState >= 1 && Number.isFinite(audio.duration)){
+      done();
+    }
+  });
+}
+
+async function restorePlayback(){
+  const state = readPlaybackState();
+
+  if(!state) return;
+  if(!surahs.length) return;
+
+  if(!CONFIG.QARI[state.qari]){
+    state.qari = CONFIG.DEFAULT_QARI;
+  }
+
+  currentQari = state.qari;
+
+  qariSelect.value = currentQari;
+  updateQariLabel();
+  renderQariMenu();
+  saveSettings();
+
+  if(state.audioEnabled === false){
+    audioEnabled = false;
+    updateAudioToggle();
+    return;
+  }
+
+  const surahExists = surahs.some(
+    s=>Number(s.nomor) === Number(state.surah)
+  );
+
+  if(!surahExists) return;
+
+  restoringPlayback = true;
+
+  try{
+    audioEnabled = true;
+    updateAudioToggle();
+
+    await openSurah(Number(state.surah));
+
+    if(!currentSurah) return;
+
+    const url = currentSurah.audioFull?.[currentQari];
+
+    if(!url){
+      toast("Audio terakhir tidak tersedia");
+      return;
+    }
+
+    await waitForAudioMetadata();
+
+    const targetTime = Math.max(0,Number(state.currentTime) || 0);
+
+    if(Number.isFinite(audio.duration)){
+      audio.currentTime = Math.min(targetTime,audio.duration);
+    }
+
+    $("progress").value = audio.duration
+      ? (audio.currentTime / audio.duration) * 100
+      : 0;
+
+    $("currentTime").textContent = formatTime(audio.currentTime);
+    $("duration").textContent = formatTime(audio.duration);
+
+    updateMediaSession();
+    updateMediaPosition();
+
+    if(state.wasPlaying){
+      try{
+        await audio.play();
+        updatePlayIcon();
+        savePlaybackState(true);
+        toast("Melanjutkan audio terakhir");
+      }catch(error){
+        updatePlayIcon();
+        toast("Posisi audio dipulihkan. Tekan Play untuk melanjutkan.");
+      }
+    }else{
+      updatePlayIcon();
+      toast("Surah terakhir berhasil dipulihkan");
+    }
+
+  }catch(error){
+    console.error("Restore playback:",error);
+    toast("Gagal memulihkan audio terakhir");
+  }finally{
+    restoringPlayback = false;
+  }
+}
+
+/* =========================
+   BACK TO HOME
+========================= */
+
+function backHome(){
+  requestNumber++;
+  audioRequest++;
+
+  audio.pause();
+
+  try{
+    audio.currentTime = 0;
+  }catch{}
+
+  audio.removeAttribute("src");
+  audio.load();
+
+  updatePlayIcon();
+
+  currentSurah = null;
+
+  $("reader").style.display = "none";
+  $("home").style.display = "block";
+  $("audioPanel").classList.remove("show");
+
+  closeQariMenu();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* =========================
+   EVENT LISTENERS
+========================= */
+
+$("searchInput").addEventListener("input",renderSurahs);
+$("filterType").addEventListener("change",renderSurahs);
+
+$("backBtn").addEventListener("click",backHome);
+$("playBtn").addEventListener("click",playSurah);
+$("topPlayBtn").addEventListener("click",playSurah);
+
+$("audioToggle").addEventListener("click",()=>{
+  setAudioEnabled(!audioEnabled);
+});
+
+audio.addEventListener("play",()=>{
+  updatePlayIcon();
+
+  if("mediaSession" in navigator){
+    navigator.mediaSession.playbackState = "playing";
+  }
+
+  savePlaybackState(true);
+});
+
+audio.addEventListener("pause",()=>{
+  updatePlayIcon();
+
+  if("mediaSession" in navigator){
+    navigator.mediaSession.playbackState = "paused";
+  }
+
+  savePlaybackState(true);
+});
+
+audio.addEventListener("timeupdate",()=>{
+  if(audio.duration){
+    $("progress").value =
+      (audio.currentTime / audio.duration) * 100;
+
+    $("currentTime").textContent = formatTime(audio.currentTime);
+    $("duration").textContent = formatTime(audio.duration);
+  }
+
+  savePlaybackState();
+  updateMediaPosition();
+});
+
+audio.addEventListener("loadedmetadata",()=>{
+  $("duration").textContent = formatTime(audio.duration);
+  updateMediaPosition();
+});
+
+$("progress").addEventListener("input",()=>{
+  if(audio.duration){
+    audio.currentTime =
+      (Number($("progress").value) / 100) * audio.duration;
+
+    savePlaybackState(true);
+  }
+});
+
+audio.addEventListener("ended",()=>{
+  updatePlayIcon();
+  savePlaybackState(true);
+});
+
+audio.addEventListener("error",()=>{
+  if(audio.currentSrc){
+    updatePlayIcon();
+    console.warn("Audio mengalami error:",audio.error);
+  }
+});
+
+/* Simpan posisi sebelum halaman ditinggalkan */
+window.addEventListener("pagehide",()=>{
+  savePlaybackState(true);
+});
+
+window.addEventListener("beforeunload",()=>{
+  savePlaybackState(true);
+});
+
+/* Simpan saat browser masuk background */
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState === "hidden"){
+    savePlaybackState(true);
+  }
+});
+
+/* Simpan saat browser kembali aktif */
+window.addEventListener("pageshow",()=>{
+  if(currentSurah){
+    updatePlayIcon();
+    savePlaybackState(true);
+  }
+});
+
+/* =========================
+   INITIALIZE
+========================= */
+
+setupQari();
+updateAudioToggle();
+setupMediaSession();
+
+loadSurahs().then(()=>{
+  restorePlayback();
+});
+
+</script>
+
+</body>
+</html>
